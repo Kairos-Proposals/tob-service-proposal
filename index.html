@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>toB向けサービスサイト 制作提案書 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0F0F0D;
+  --ink-mid: #1A1A18;
+  --ink-light: #2C2C28;
+  --stone: #F2F0EB;
+  --stone-mid: #E8E4DC;
+  --stone-dark: #D4CFC4;
+  --gold: #B8976A;
+  --gold-light: rgba(184,151,106,0.12);
+  --gold-border: rgba(184,151,106,0.32);
+  --white: #FAFAF8;
+  --gray: #7A7872;
+  --text: #1A1A18;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans JP',sans-serif; background:var(--stone); color:var(--text); overflow-x:hidden; }
+
+/* HERO */
+.hero {
+  background:var(--ink); min-height:100vh;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:80px 28px 64px; position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; top:30px; right:-10px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(80px,22vw,220px); font-weight:700;
+  color:rgba(255,255,255,0.03); line-height:1; letter-spacing:-0.04em;
+  pointer-events:none; white-space:nowrap;
+}
+.hero-line {
+  position:absolute; top:0; left:28px;
+  width:1px; height:100px;
+  background:linear-gradient(to bottom, transparent, var(--gold));
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--gold-border); padding:5px 14px;
+  font-family:'DM Mono',monospace; font-size:10px; color:var(--gold);
+  letter-spacing:0.14em; text-transform:uppercase;
+  margin-bottom:36px; width:fit-content;
+}
+.hero-eye {
+  font-family:'DM Mono',monospace; font-size:11px;
+  color:var(--gold); letter-spacing:0.08em; margin-bottom:14px;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,9vw,80px); font-weight:600;
+  color:var(--white); line-height:1.1; letter-spacing:-0.02em; margin-bottom:24px;
+}
+.hero h1 em { font-style:italic; color:var(--gold); }
+.hero-sub {
+  font-size:13px; color:rgba(255,255,255,0.45);
+  line-height:1.9; max-width:480px; margin-bottom:44px;
+}
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:rgba(255,255,255,0.07); max-width:380px;
+}
+.stat { background:rgba(255,255,255,0.04); padding:14px 10px; text-align:center; }
+.stat-val {
+  display:block; font-family:'Cormorant Garamond',serif;
+  font-size:22px; font-weight:600; color:var(--gold);
+  line-height:1; margin-bottom:5px;
+}
+.stat-label { font-size:10px; color:rgba(255,255,255,0.35); font-family:'DM Mono',monospace; line-height:1.4; }
+
+/* SECTION */
+.section { padding:72px 28px; }
+.sec-label {
+  font-family:'DM Mono',monospace; font-size:10px; color:var(--gold);
+  letter-spacing:0.16em; text-transform:uppercase; margin-bottom:10px;
+}
+.sec-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,6vw,42px); font-weight:600;
+  line-height:1.2; letter-spacing:-0.01em; margin-bottom:18px; color:var(--ink);
+}
+.sec-body { font-size:14px; line-height:1.9; color:var(--gray); }
+
+/* INSIGHT */
+.insight { background:var(--white); }
+.insight-cards { display:flex; flex-direction:column; gap:14px; margin-top:32px; }
+.insight-card {
+  padding:22px 22px 22px 28px; border:1px solid var(--stone-dark);
+  background:var(--stone); position:relative;
+}
+.insight-card::before {
+  content:''; position:absolute; top:0; left:0;
+  width:3px; height:100%; background:var(--gold);
+}
+.insight-num {
+  font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:600;
+  color:var(--stone-dark); line-height:1; margin-bottom:6px;
+}
+.insight-card h3 { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.insight-card p { font-size:13px; color:var(--gray); line-height:1.8; }
+
+/* PAGES */
+.pages { background:var(--ink); padding:72px 28px; }
+.pages .sec-title { color:var(--white); }
+.pages .sec-body { color:rgba(255,255,255,0.45); }
+.pages-list { display:flex; flex-direction:column; gap:1px; margin-top:32px; background:rgba(255,255,255,0.06); }
+.page-item {
+  background:var(--ink-mid); padding:18px 22px;
+  display:grid; grid-template-columns:28px 1fr auto; gap:14px; align-items:center;
+}
+.page-num {
+  font-family:'Cormorant Garamond',serif; font-size:18px;
+  font-weight:600; color:var(--gold); opacity:0.7;
+}
+.page-name { font-size:14px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.page-desc { font-size:12px; color:rgba(255,255,255,0.4); line-height:1.5; }
+.page-tag {
+  font-family:'DM Mono',monospace; font-size:10px; color:var(--gold);
+  background:var(--gold-light); border:1px solid var(--gold-border);
+  padding:3px 8px; white-space:nowrap;
+}
+
+/* DESIGN */
+.design { background:var(--stone); }
+.design-points { display:flex; flex-direction:column; gap:10px; margin-top:28px; }
+.design-point {
+  display:grid; grid-template-columns:34px 1fr; gap:14px;
+  align-items:start; padding:16px 18px;
+  background:var(--white); border:1px solid var(--stone-dark);
+}
+.d-icon { font-size:18px; text-align:center; margin-top:2px; }
+.design-point h3 { font-size:13px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+.design-point p { font-size:12px; color:var(--gray); line-height:1.7; }
+
+/* ESTIMATE */
+.estimate { background:var(--white); }
+.estimate-box { margin-top:28px; border:1px solid var(--stone-dark); background:var(--stone); }
+.estimate-header {
+  padding:18px 22px; border-bottom:1px solid var(--stone-dark);
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.estimate-header h3 { font-size:15px; font-weight:700; color:var(--ink); }
+.estimate-price {
+  font-family:'Cormorant Garamond',serif; font-size:26px;
+  font-weight:600; color:var(--gold); line-height:1;
+}
+.estimate-price small { font-family:'Noto Sans JP',sans-serif; font-size:11px; color:var(--gray); margin-left:4px; }
+.estimate-rows { padding:14px 22px; }
+.estimate-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:9px 0; border-bottom:1px solid var(--stone-mid); font-size:13px;
+}
+.estimate-row:last-child { border-bottom:none; }
+.estimate-row-label { color:var(--gray); }
+.estimate-row-val { font-family:'DM Mono',monospace; font-size:12px; color:var(--ink); }
+.estimate-note {
+  margin:0 22px 18px; padding:12px 14px;
+  background:var(--gold-light); border:1px solid var(--gold-border);
+  font-size:12px; color:#7A6040; line-height:1.7;
+}
+
+/* PROCESS */
+.process { background:var(--stone); }
+.process-steps { display:flex; flex-direction:column; margin-top:32px; }
+.step { display:grid; grid-template-columns:42px 1fr; gap:14px; padding-bottom:24px; }
+.step:last-child { padding-bottom:0; }
+.step-left { display:flex; flex-direction:column; align-items:center; }
+.step-num {
+  width:34px; height:34px; border:1px solid var(--gold-border);
+  background:var(--gold-light); display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--gold); flex-shrink:0;
+}
+.step-line { width:1px; flex:1; background:var(--stone-dark); margin-top:6px; }
+.step:last-child .step-line { display:none; }
+.step-content { padding-top:5px; }
+.step-content h3 { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:5px; }
+.step-content p { font-size:13px; color:var(--gray); line-height:1.7; }
+.step-duration {
+  display:inline-block; font-family:'DM Mono',monospace; font-size:10px;
+  color:var(--gold); background:var(--gold-light); padding:2px 8px; margin-top:6px;
+}
+
+/* PORTFOLIO */
+.portfolio { background:var(--ink); padding:72px 28px; }
+.portfolio .sec-title { color:var(--white); }
+.portfolio-links { display:flex; flex-direction:column; gap:1px; margin-top:24px; background:rgba(255,255,255,0.06); }
+.portfolio-link {
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--ink-mid); padding:16px 20px; text-decoration:none; transition:background 0.2s;
+}
+.portfolio-link:hover { background:var(--ink-light); }
+.portfolio-link h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.portfolio-link p { font-size:11px; color:rgba(255,255,255,0.3); font-family:'DM Mono',monospace; }
+.p-arrow { color:var(--gold); font-size:16px; }
+
+/* CTA */
+.cta { background:var(--stone); padding:72px 28px; text-align:center; }
+.cta-box {
+  background:var(--ink); padding:36px 24px; margin-top:28px;
+  position:relative; overflow:hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.cta-name {
+  font-family:'Cormorant Garamond',serif; font-size:24px;
+  font-weight:600; color:var(--white); margin-bottom:4px;
+}
+.cta-role { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.35); margin-bottom:20px; }
+.cta-divider { height:1px; background:rgba(255,255,255,0.08); margin:18px 0; }
+.cta-message { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.9; }
+
+footer { background:var(--ink-mid); border-top:1px solid rgba(255,255,255,0.06); padding:18px 28px; text-align:center; }
+footer p { font-size:11px; color:rgba(255,255,255,0.2); font-family:'DM Mono',monospace; }
+
+/* PC */
+@media (min-width:768px) {
+  .hero { padding:100px 64px 80px; }
+  .section,.pages,.portfolio,.cta { padding:96px 64px; }
+  .insight-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .insight-cards .insight-card:first-child { grid-column:1/-1; }
+  .design-points { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .process-steps { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .step { padding-bottom:0; }
+  .portfolio-links { display:grid; grid-template-columns:1fr 1fr; gap:1px; }
+  .cta-box { max-width:520px; margin:28px auto 0; padding:48px; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg">toB</div>
+  <div class="hero-line"></div>
+  <div class="hero-badge">manao_lana 様　制作提案書</div>
+  <div class="hero-eye">Proposal for manao_lana</div>
+  <h1>信頼される<em>toB</em>サイトを、<br>設計から。</h1>
+  <p class="hero-sub">toBサイトは「見た目の良さ」だけでなく、信頼感・サービス理解のしやすさ・問い合わせへの導線設計が成果を左右します。Kairosがデザインから実装まで一貫してご提案します。</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">5P</span><span class="stat-label">ページ構成案</span></div>
+    <div class="stat"><span class="stat-val">5万〜</span><span class="stat-label">概算見積もり</span></div>
+    <div class="stat"><span class="stat-val">一貫</span><span class="stat-label">設計〜実装対応</span></div>
+  </div>
+</section>
+
+<section class="section insight">
+  <div class="sec-label">Our Insight</div>
+  <h2 class="sec-title">toBサイトで<br>本当に重要なこと</h2>
+  <p class="sec-body">ワイヤー・素材・参考サイトが未確定とのことで、設計から一緒に考えられるパートナーが必要だと感じました。toCとは異なるtoBならではの設計観点をご提案します。</p>
+  <div class="insight-cards">
+    <div class="insight-card">
+      <div class="insight-num">01</div>
+      <h3>🤝 「信頼感」が問い合わせを生む</h3>
+      <p>toBサイトの訪問者は意思決定者や担当者です。華やかさより「この会社に任せて大丈夫か」と感じられる、シンプルで整理された構成・コピーが成約率に直結します。</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">02</div>
+      <h3>📐 サービス理解のしやすさが鍵</h3>
+      <p>toCと違い、toBではサービスの仕組み・対象・導入メリットを素早く理解させる構成が必要です。FVから「誰向けの・何のサービスか」が即座に伝わるページ設計をご提案します。</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">03</div>
+      <h3>📩 問い合わせへの導線設計</h3>
+      <p>CTAボタンの配置・フォームの心理的ハードルの下げ方・ページ全体を通じた流れの設計まで、コンバージョンを意識した構成でご提案します。</p>
+    </div>
+  </div>
+</section>
+
+<section class="pages">
+  <div class="sec-label">Page Structure</div>
+  <h2 class="sec-title" style="color:var(--white)">5ページ 構成案</h2>
+  <p class="sec-body">ヒアリング後に最適化しますが、toB向けサービスサイトの標準構成としてご提案します。</p>
+  <div class="pages-list">
+    <div class="page-item">
+      <div class="page-num">01</div>
+      <div><div class="page-name">TOP / ホーム</div><div class="page-desc">FV・サービス概要・特徴・実績・CTAの導線を一本化</div></div>
+      <span class="page-tag">必須</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">02</div>
+      <div><div class="page-name">サービス詳細</div><div class="page-desc">提供内容・料金・導入の流れを整理し、検討者の疑問を解消</div></div>
+      <span class="page-tag">必須</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">03</div>
+      <div><div class="page-name">会社・チーム紹介</div><div class="page-desc">信頼性の担保。代表プロフィール・理念・チーム紹介など</div></div>
+      <span class="page-tag">必須</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">04</div>
+      <div><div class="page-name">実績・事例</div><div class="page-desc">導入企業・成果事例を掲載し、意思決定を後押し</div></div>
+      <span class="page-tag">推奨</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">05</div>
+      <div><div class="page-name">お問い合わせ</div><div class="page-desc">フォーム設置・reCAPTCHA認証・送信完了ページ込み</div></div>
+      <span class="page-tag">必須</span>
+    </div>
+  </div>
+</section>
+
+<section class="section design">
+  <div class="sec-label">Design Direction</div>
+  <h2 class="sec-title">デザインの方針</h2>
+  <p class="sec-body">「シンプル・スタイリッシュ」というご希望に加え、toBで求められる信頼感を両立したデザインを目指します。</p>
+  <div class="design-points">
+    <div class="design-point">
+      <div class="d-icon">🎨</div>
+      <div><h3>ホワイト基調 × アクセントカラー</h3><p>余白を活かした清潔感のあるレイアウト。企業カラーをアクセントに使い、ブランドの一貫性を演出します。</p></div>
+    </div>
+    <div class="design-point">
+      <div class="d-icon">✍️</div>
+      <div><h3>読みやすいタイポグラフィ</h3><p>見出しの大小でリズムをつくり、本文の可読性を重視。情報の階層が一目でわかる設計。</p></div>
+    </div>
+    <div class="design-point">
+      <div class="d-icon">📱</div>
+      <div><h3>モバイルファースト設計</h3><p>スマホ・タブレット・PCすべてで最適表示。レスポンシブ対応を標準実装します。</p></div>
+    </div>
+    <div class="design-point">
+      <div class="d-icon">🔍</div>
+      <div><h3>SEO対策込みの構造設計</h3><p>見出し構造・メタ情報・表示速度最適化まで含め、検索流入も意識した構築を行います。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section estimate">
+  <div class="sec-label">Estimate</div>
+  <h2 class="sec-title">概算見積もり</h2>
+  <p class="sec-body">ご提示の予算5万円（税抜）での対応を想定しております。ヒアリング後に詳細見積もりをご提示します。</p>
+  <div class="estimate-box">
+    <div class="estimate-header">
+      <h3>5ページ 標準構成プラン</h3>
+      <div class="estimate-price">5万円<small>税込・相談可</small></div>
+    </div>
+    <div class="estimate-rows">
+      <div class="estimate-row"><span class="estimate-row-label">デザイン制作（PC・SP）</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">コーディング・WordPress実装</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">レスポンシブ対応</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">お問い合わせフォーム設置</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">SEO基本設定</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">納期目安</span><span class="estimate-row-val">3〜4週間</span></div>
+    </div>
+    <div class="estimate-note">※ワイヤー・画像素材の有無・アニメーション量・ページ数の増減によって調整します。まずはヒアリングで詳細を確認させてください。</div>
+  </div>
+</section>
+
+<section class="section process">
+  <div class="sec-label">Process</div>
+  <h2 class="sec-title">進め方の流れ</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>ヒアリング・要件整理</h3>
+        <p>サービス内容・ターゲット・デザインイメージ・ページ構成をオンラインで丁寧にすり合わせます。ワイヤーや素材が未確定でも構いません。</p>
+        <span class="step-duration">〜3〜5日</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>デザイン案の提示・確認</h3>
+        <p>シンプル・スタイリッシュなデザイン案を作成。ご確認・修正をいただいたうえで実装へ進みます。</p>
+        <span class="step-duration">〜1〜2週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>コーディング・実装</h3>
+        <p>WordPress実装・レスポンシブ対応・フォーム設置・SEO設定まで一貫して対応します。</p>
+        <span class="step-duration">〜1〜2週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>確認・修正・納品</h3>
+        <p>各デバイスでの表示・フォーム動作確認後、修正対応して納品。操作方法のご説明も行います。</p>
+        <span class="step-duration">〜1週間</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">実績・ポートフォリオ</h2>
+  <div class="portfolio-links">
+    <a href="https://writeful.academy/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>Webサイト・HP実装実績</h4><p>writeful.academy</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>LP・コーポレートサイト実績</h4><p>kairos-portfolio</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://shibue-shoten.github.io/shibue320/index.html" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>コーポレートサイト実績</h4><p>shibue-shoten</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="sec-label" style="text-align:center">Next Step</div>
+  <h2 class="sec-title" style="text-align:center;color:var(--ink)">まず、お話しさせてください</h2>
+  <p class="sec-body" style="text-align:center;max-width:460px;margin:0 auto">ワイヤー・素材・参考サイトが未確定でも問題ありません。ヒアリングを通じて一緒に整理させていただきます。</p>
+  <div class="cta-box">
+    <div class="cta-name">渋谷 俊久</div>
+    <div class="cta-role">Web Director / Team Kairos</div>
+    <div class="cta-divider"></div>
+    <p class="cta-message">toB向けサービスサイトという点で、弊チームの得意領域と合致していると感じ、ご提案させていただきました。信頼感と導線設計を両立したサイト制作に向けて、ぜひご一緒できますと幸いです。</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kairos Web Production Team — Proposal for manao_lana様</p>
+</footer>
+
+</body>
+</html>
